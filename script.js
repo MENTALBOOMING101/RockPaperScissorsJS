@@ -1,5 +1,3 @@
-const humanScore=0;
-const computerScore=0;
 
 function getComputerChoice(){
     let num = Math.floor(Math.random()*3)+1;
@@ -24,22 +22,42 @@ function getHumanChoice(){
 function playRound(humanChoice,computerChoice){
     if(humanChoice==computerChoice){
         console.log("It's a draw! Both picked " + humanChoice)
+
     }
     else if(humanChoice=="ROCK" && computerChoice=="SCISSORS"){
         console.log("You win! " +humanChoice+" beats "+computerChoice);
+        humanScore+=1;
     }
     else if(humanChoice=="PAPER" && computerChoice=="ROCK"){
         console.log("You win! " +humanChoice+" beats "+computerChoice);
+        humanScore+=1;
     }
     else if(humanChoice=="SCISSORS" && computerChoice=="PAPER"){
         console.log("You win! " +humanChoice+" beats "+computerChoice);
+        humanScore+=1;
     }
     else{
         console.log("You lose! " +computerChoice+" beats "+humanChoice);
+        computerScore+=1;
     }
 }
 
-human=getHumanChoice();
-computer=getComputerChoice();
+let humanScore=0;
+let computerScore=0;
 
-playRound(human,computer)
+
+for(let i = 0 ; i<5 ;i++){
+    console.log("Round " + i)
+    human=getHumanChoice();
+    computer=getComputerChoice();
+    playRound(human,computer);
+}
+if(humanScore>computerScore){
+    console.log("Human Wins!")
+}
+else if(humanScore<computerScore){
+    console.log("Computer Wins!")
+}
+else{
+    console.log("It's a Draw")
+}
