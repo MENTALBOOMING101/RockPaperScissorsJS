@@ -12,11 +12,9 @@ function getComputerChoice(){
 
 }
 
-function getHumanChoice(){
-    let num = prompt("Rock, Paper, or Scissors").toUpperCase();
-
-    console.log(num);
-    return num;
+function getHumanChoice(choice){
+    console.log(choice.id);
+    return choice.id.toUpperCase();
 }
 
 function playRound(humanChoice,computerChoice){
@@ -45,19 +43,52 @@ function playRound(humanChoice,computerChoice){
 let humanScore=0;
 let computerScore=0;
 
+const RPS=document.querySelectorAll("button");
+const score = document.querySelector(".score");
+const Winner = document.querySelector(".Winner");
+// const rock= document.querySelector("#rock");
+// rock.addEventListener("click",getHumanChoice(rock));
+let i =1
+let human=""
+let computer=""
+score.textContent=`Human: ${humanScore} - Computer: ${computerScore}`;
+RPS.forEach((button)=>{
+    button.addEventListener("click",()=>{
+        play(button)
+    });
+})
 
-for(let i = 0 ; i<5 ;i++){
-    console.log("Round " + i)
-    human=getHumanChoice();
-    computer=getComputerChoice();
-    playRound(human,computer);
-}
-if(humanScore>computerScore){
-    console.log("Human Wins!")
-}
-else if(humanScore<computerScore){
-    console.log("Computer Wins!")
-}
-else{
-    console.log("It's a Draw")
+
+
+// human=getHumanChoice();
+function play(button)
+{  
+    if((!(humanScore>=5 || computerScore>=5)))     
+    {
+        
+        console.log("Round " + i++)
+        human=getHumanChoice(button)
+        computer=getComputerChoice();
+        playRound(human,computer);
+        console.log(humanScore)
+        console.log(computerScore)
+
+        
+        score.textContent=`Human: ${humanScore} - Computer: ${computerScore}`;
+
+        if(humanScore==5||computerScore==5)
+        {
+            if(humanScore>computerScore)
+            {
+                console.log("Human Wins!")
+                Winner.textContent="Human Wins!"
+
+            }
+            else if(humanScore<computerScore)
+            {
+                console.log("Computer Wins!")
+                Winner.textContent="Computer Wins!"
+            }
+        }
+    }
 }
